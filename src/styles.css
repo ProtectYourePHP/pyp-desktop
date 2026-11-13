@@ -49,10 +49,11 @@ header { margin-bottom: 20px; }
 fieldset { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 6px 20px 18px; margin: 0 0 16px; }
 legend { font-weight: 700; padding: 0 6px; }
 label { display: block; font-weight: 600; margin: 14px 0 5px; }
-input:not([type="checkbox"]) {
+input:not([type="checkbox"]), textarea {
   width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: inherit; font-size: 13.5px;
 }
 input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+textarea { resize: vertical; font-family: inherit; }
 .row { display: flex; gap: 8px; }
 .row input { flex: 1; min-width: 0; }
 .hint { color: var(--mut); font-size: 12.5px; margin: 5px 0 0; }

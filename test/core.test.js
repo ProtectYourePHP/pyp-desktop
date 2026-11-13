@@ -54,6 +54,9 @@ test('commandPreview: reads like the documented command', () => {
     '--product=OnlineShop',
     '--require-ext',
   ].join(' \\\n  '));
+  const fmt = { ...core.DEFAULTS, projectFile: 'p', binary: true, banner: ' (c) Example ' };
+  assert.deepEqual(core.buildArgs(path.resolve('/w'), fmt).slice(-2), ['--binary', '--banner=(c) Example']);
+  assert.match(core.commandPreview(fmt), /--binary --banner='\(c\) Example'/);
   assert.match(core.commandPreview({ ...core.DEFAULTS, product: "Bob's Shop" }), /--product='Bob'\\''s Shop'/);
 });
 

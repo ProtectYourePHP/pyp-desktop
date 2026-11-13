@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
-const FIELDS = ['src', 'out', 'server', 'product', 'exclude', 'dataExt'];
+const FIELDS = ['src', 'out', 'server', 'product', 'exclude', 'dataExt', 'banner'];
 
 let current = null;      // { dir, name, cfg, projectInfo }
 let lastBuild = null;    // result of the last successful build
@@ -11,6 +11,7 @@ function readForm() {
   const cfg = {};
   for (const f of FIELDS) cfg[f] = $(f).value;
   cfg.requireExt = $('requireExt').checked;
+  cfg.binary = $('binary').checked;
   return cfg;
 }
 
@@ -63,6 +64,7 @@ function showProject(p) {
   setText($('project-dir'), p.dir);
   for (const f of FIELDS) $(f).value = p.cfg[f] || '';
   $('requireExt').checked = Boolean(p.cfg.requireExt);
+  $('binary').checked = Boolean(p.cfg.binary);
   showProjectFile(p.projectInfo);
   showErrors(p.exists ? [] : ['Dieser Ordner existiert nicht mehr.']);
   $('result').hidden = true;
@@ -162,7 +164,7 @@ async function build(e) {
   setText($('result-text'), `${r.zipName} · ${r.files} Dateien · ${(r.bytes / 1024).toFixed(1)} KB`);
   const note = $('result-note');
   note.hidden = !r.requireExt;
-  setText(note, 'Dieser Build läuft nur auf Servern, auf denen die PYP-Extension (pyp 0.2 oder neuer) installiert ist.');
+  setText(note, 'Dieser Build läuft nur auf Servern, auf denen die PYP-Extension (pyp 0.3 oder neuer) installiert ist.');
   $('result').hidden = false;
   $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }

@@ -72,10 +72,19 @@
         <input type="checkbox" id="requireExt" name="requireExt">
         <span><strong>Nur mit PYP-Extension lauffähig</strong> (<code>--require-ext</code>)</span>
       </label>
-      <p class="hint indent">Stärkerer Schutz: Der Quelltext wird in der Extension entschlüsselt und erreicht nie PHP-Code. Auf dem Zielserver muss die Extension <code>pyp</code> 0.2 oder neuer installiert sein, sonst startet die Anwendung nicht.</p>
+      <p class="hint indent">Stärkerer Schutz: Der Quelltext wird in der Extension entschlüsselt und erreicht nie PHP-Code. Auf dem Zielserver muss die Extension <code>pyp</code> 0.3 oder neuer installiert sein, sonst startet die Anwendung nicht.</p>
+
+      <label for="banner">Copyright-Hinweis</label>
+      <textarea id="banner" name="banner" rows="2" placeholder="OnlineShop - Copyright (c) 2026 Example GmbH" spellcheck="false"></textarea>
+      <p class="hint">Steht als Kommentar am Anfang jeder geschützten PHP-Datei (<code>--banner</code>).</p>
 
       <details>
         <summary>Weitere Optionen</summary>
+        <label class="check">
+          <input type="checkbox" id="binary" name="binary">
+          <span><strong>Binärformat statt Text</strong> (<code>--binary</code>)</span>
+        </label>
+        <p class="hint indent">Dateien sind rund ein Drittel kleiner, enthalten aber Binärdaten statt Base64-Text. Mit <code>--require-ext</code> laufen sie auch mit der Extension 0.2.</p>
         <label for="exclude">Ausschliessen</label>
         <input id="exclude" name="exclude" placeholder="tests/*, *.md" spellcheck="false">
         <p class="hint">Muster relativ zum Quellordner, durch Komma getrennt. Diese Dateien fehlen im Build.</p>

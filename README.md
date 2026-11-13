@@ -24,7 +24,7 @@ php bin/pyp encode --project-file=pyp.project.json \
   secrets, so it is kept in the app's data directory - not in your project folder - and never
   ends up in the ZIP.
 * **`--require-ext` as an opt-in**: the build then only runs on servers with the native
-  [`pyp` extension](https://github.com/ProtectYourePHP/pyp-ext) 0.2 or newer.
+  [`pyp` extension](https://github.com/ProtectYourePHP/pyp-ext) 0.3 or newer.
 * More options: exclude patterns and encrypted data file extensions.
 * **Build** runs the bundled encoder, shows its log and offers the finished ZIP:
   *Save ZIP*, *Show in folder*, *Open output folder*.
