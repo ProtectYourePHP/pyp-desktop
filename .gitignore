@@ -1,0 +1,4 @@
+node_modules/
+dist/
+encoder/vendor/
+*.log

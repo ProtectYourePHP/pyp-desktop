@@ -1,0 +1,76 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "80054f453ca8dfd2a2353a89d508b356",
+    "packages": [
+        {
+            "name": "protectyourephp/protectyourephp",
+            "version": "v1.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ProtectYourePHP/ProtectYourePHP.git",
+                "reference": "366a1f8062da4d9964b27faf694ae5c0c16ad953"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ProtectYourePHP/ProtectYourePHP/zipball/366a1f8062da4d9964b27faf694ae5c0c16ad953",
+                "reference": "366a1f8062da4d9964b27faf694ae5c0c16ad953",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-sodium": "*",
+                "ext-tokenizer": "*",
+                "php": ">=8.1"
+            },
+            "suggest": {
+                "ext-curl": "Faster and more robust license server requests (the loader falls back to streams)",
+                "ext-pyp": "Native helpers for the loader, see ext/ (install with PIE: protectyourephp/pyp-ext)"
+            },
+            "bin": [
+                "bin/pyp"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "loader/pyp-loader.php"
+                ],
+                "psr-4": {
+                    "Pyp\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "PYP (ProtectYourePHP) - open source PHP encoder and licensing system, an alternative to ionCube",
+            "homepage": "https://github.com/ProtectYourePHP/ProtectYourePHP",
+            "keywords": [
+                "code-protection",
+                "encoder",
+                "ioncube",
+                "license-server",
+                "licensing",
+                "obfuscator"
+            ],
+            "support": {
+                "docs": "https://github.com/ProtectYourePHP/docs",
+                "issues": "https://github.com/ProtectYourePHP/ProtectYourePHP/issues",
+                "source": "https://github.com/ProtectYourePHP/ProtectYourePHP"
+            },
+            "time": "2026-11-13T15:12:53+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
+}

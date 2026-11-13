@@ -1,0 +1,9 @@
+{
+    "name": "protectyourephp/pyp-desktop-encoder",
+    "description": "The PYP encoder bundled with PYP Desktop",
+    "license": "MIT",
+    "require": {
+        "protectyourephp/protectyourephp": "^1.4"
+    },
+    "config": { "sort-packages": true }
+}

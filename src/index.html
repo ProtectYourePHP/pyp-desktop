@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>PYP Desktop</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside>
+  <div class="brand">PYP Desktop<span id="app-version"></span></div>
+  <button id="open-project" class="primary wide">Ordner öffnen …</button>
+  <h2>Zuletzt geöffnet</h2>
+  <ul id="recent"></ul>
+  <div class="env">
+    <div id="php-status" class="status"></div>
+    <button id="php-pick" class="link">PHP auswählen …</button>
+    <div id="encoder-status" class="status"></div>
+  </div>
+</aside>
+
+<main>
+  <section id="empty" class="empty">
+    <h1>Projekt schützen</h1>
+    <p>Öffne den Ordner des Projekts, das du verschlüsseln möchtest. Die Einstellungen werden pro Ordner gespeichert.</p>
+    <button id="open-project-2" class="primary">Ordner öffnen …</button>
+  </section>
+
+  <form id="project" hidden autocomplete="off">
+    <header>
+      <h1 id="project-name"></h1>
+      <div id="project-dir" class="path"></div>
+    </header>
+
+    <fieldset>
+      <legend>Ordner</legend>
+      <label for="src">Quellordner</label>
+      <div class="row">
+        <input id="src" name="src" spellcheck="false">
+        <button type="button" class="pick" data-for="src">Wählen …</button>
+      </div>
+      <p class="hint">Der Ordner mit dem Quellcode, relativ zum Projektordner. <code>.</code> bedeutet der Projektordner selbst.</p>
+
+      <label for="out">Ausgabeordner</label>
+      <div class="row">
+        <input id="out" name="out" spellcheck="false">
+        <button type="button" class="pick" data-for="out">Wählen …</button>
+      </div>
+      <p class="hint">Hier landet der verschlüsselte Stand. Der Ordner wird bei jedem Build neu erstellt.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Lizenzierung</legend>
+      <label>Projektdatei (pyp.project.json)</label>
+      <div id="drop" class="drop">
+        <div id="project-file-status">Noch keine Projektdatei.</div>
+        <button type="button" id="import-project-file">Datei hochladen …</button>
+      </div>
+      <p class="hint">Aus dem Admin des Lizenzservers (Projekt → Download). Die Datei enthält Geheimnisse: Sie wird in den App-Daten gespeichert, nicht im Projektordner, und landet nie im ZIP.</p>
+
+      <label for="server">Lizenzserver-URL</label>
+      <input id="server" name="server" placeholder="https://license.example.com/api/v1/license" spellcheck="false">
+      <p class="hint">Leer lassen für einen Build ohne Online-Lizenz.</p>
+
+      <label for="product">Produktname</label>
+      <input id="product" name="product" placeholder="OnlineShop">
+    </fieldset>
+
+    <fieldset>
+      <legend>Optionen</legend>
+      <label class="check">
+        <input type="checkbox" id="requireExt" name="requireExt">
+        <span><strong>Nur mit PYP-Extension lauffähig</strong> (<code>--require-ext</code>)</span>
+      </label>
+      <p class="hint indent">Stärkerer Schutz: Der Quelltext wird in der Extension entschlüsselt und erreicht nie PHP-Code. Auf dem Zielserver muss die Extension <code>pyp</code> 0.2 oder neuer installiert sein, sonst startet die Anwendung nicht.</p>
+
+      <details>
+        <summary>Weitere Optionen</summary>
+        <label for="exclude">Ausschliessen</label>
+        <input id="exclude" name="exclude" placeholder="tests/*, *.md" spellcheck="false">
+        <p class="hint">Muster relativ zum Quellordner, durch Komma getrennt. Diese Dateien fehlen im Build.</p>
+        <label for="dataExt">Datendateien verschlüsseln</label>
+        <input id="dataExt" name="dataExt" placeholder="xml, tpl, twig" spellcheck="false">
+        <p class="hint">Dateiendungen. Solche Dateien liest die Anwendung mit <code>\Pyp\Loader::read()</code>.</p>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>Befehl</legend>
+      <pre id="preview"></pre>
+    </fieldset>
+
+    <div id="errors" class="errors" hidden></div>
+
+    <div class="actions">
+      <button type="submit" id="build" class="primary">Verschlüsseln und ZIP erstellen</button>
+      <button type="button" id="forget" class="link danger">Aus der Liste entfernen</button>
+    </div>
+
+    <section id="result" class="result" hidden>
+      <h2>Build fertig</h2>
+      <p id="result-text"></p>
+      <p id="result-note" class="hint" hidden></p>
+      <div class="actions">
+        <button type="button" id="save-zip" class="primary">ZIP speichern …</button>
+        <button type="button" id="reveal-zip">ZIP im Ordner anzeigen</button>
+        <button type="button" id="reveal-out">Ausgabeordner öffnen</button>
+      </div>
+      <p id="saved" class="hint" hidden></p>
+    </section>
+
+    <details id="log-box" hidden>
+      <summary>Protokoll</summary>
+      <pre id="log"></pre>
+    </details>
+  </form>
+</main>
+<script src="renderer.js"></script>
+</body>
+</html>
