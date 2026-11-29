@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f08c72bd02fa48a263764df89666eda3",
+    "content-hash": "3f7fec6f6cf0167ee6668d345d56d437",
     "packages": [
         {
             "name": "protectyourephp/protectyourephp",
-            "version": "v1.6.0",
+            "version": "v1.6.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/ProtectYourePHP/ProtectYourePHP.git",
-                "reference": "59fc1a8c7601d44665bae1e07322c443ed3e2d1a"
+                "url": "https://github.com/ProtectYourePHP/pyp-encoder.git",
+                "reference": "07ab52234a1e3acd4638abc05dcfd71cfb885dfc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ProtectYourePHP/ProtectYourePHP/zipball/59fc1a8c7601d44665bae1e07322c443ed3e2d1a",
-                "reference": "59fc1a8c7601d44665bae1e07322c443ed3e2d1a",
+                "url": "https://api.github.com/repos/ProtectYourePHP/pyp-encoder/zipball/07ab52234a1e3acd4638abc05dcfd71cfb885dfc",
+                "reference": "07ab52234a1e3acd4638abc05dcfd71cfb885dfc",
                 "shasum": ""
             },
             "require": {
@@ -47,7 +47,7 @@
                 "MIT"
             ],
             "description": "PYP (ProtectYourePHP) - open source PHP encoder and licensing system, an alternative to ionCube",
-            "homepage": "https://github.com/ProtectYourePHP/ProtectYourePHP",
+            "homepage": "https://github.com/ProtectYourePHP/pyp-encoder",
             "keywords": [
                 "code-protection",
                 "encoder",
@@ -58,10 +58,10 @@
             ],
             "support": {
                 "docs": "https://github.com/ProtectYourePHP/docs",
-                "issues": "https://github.com/ProtectYourePHP/ProtectYourePHP/issues",
-                "source": "https://github.com/ProtectYourePHP/ProtectYourePHP"
+                "issues": "https://github.com/ProtectYourePHP/pyp-encoder/issues",
+                "source": "https://github.com/ProtectYourePHP/pyp-encoder"
             },
-            "time": "2026-11-29T20:06:45+00:00"
+            "time": "2026-11-29T21:34:33+00:00"
         }
     ],
     "packages-dev": [],

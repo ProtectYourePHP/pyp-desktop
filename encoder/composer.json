@@ -3,7 +3,7 @@
     "description": "The PYP encoder bundled with PYP Desktop",
     "license": "MIT",
     "require": {
-        "protectyourephp/protectyourephp": "^1.6"
+        "protectyourephp/protectyourephp": "^1.6.1"
     },
     "config": { "sort-packages": true }
 }
