@@ -68,9 +68,9 @@ test('readProjectFile: accepts a project file, rejects anything else, never retu
   const dir = tmpDir();
   assert.deepEqual(core.readProjectFile(projectFile(dir)), { project: 'prj_0123456789ab', name: 'Test Shop' });
   fs.writeFileSync(path.join(dir, 'bad.json'), '{"project":"x"}');
-  assert.throws(() => core.readProjectFile(path.join(dir, 'bad.json')), /keine gültige pyp.project.json/);
+  assert.throws(() => core.readProjectFile(path.join(dir, 'bad.json')), /not a valid pyp.project.json/);
   fs.writeFileSync(path.join(dir, 'nojson.json'), 'hello');
-  assert.throws(() => core.readProjectFile(path.join(dir, 'nojson.json')), /kein gültiges JSON/);
+  assert.throws(() => core.readProjectFile(path.join(dir, 'nojson.json')), /not valid JSON/);
 });
 
 test('validate: source, output and project file', () => {
@@ -78,12 +78,12 @@ test('validate: source, output and project file', () => {
   fs.mkdirSync(path.join(dir, 'app'));
   const ok = { ...core.DEFAULTS, projectFile: projectFile(dir) };
   assert.deepEqual(core.validate(dir, ok), []);
-  assert.match(core.validate(dir, { ...ok, src: './missing' })[0], /Quellordner existiert nicht/);
-  assert.match(core.validate(dir, { ...ok, out: './app' })[0], /darf nicht der Quellordner/);
-  assert.match(core.validate(dir, { ...ok, out: '.' })[0], /darf nicht der Quellordner/);
+  assert.match(core.validate(dir, { ...ok, src: './missing' })[0], /source folder does not exist/);
+  assert.match(core.validate(dir, { ...ok, out: './app' })[0], /must not be the source folder/);
+  assert.match(core.validate(dir, { ...ok, out: '.' })[0], /must not be the source folder/);
   assert.match(core.validate(dir, { ...ok, projectFile: '' })[0], /pyp.project.json/);
   assert.match(core.validate(dir, { ...ok, server: 'ftp://x' })[0], /http/);
-  assert.match(core.validate(path.join(dir, 'nope'), ok)[0], /Projektordner/);
+  assert.match(core.validate(path.join(dir, 'nope'), ok)[0], /project folder/);
 });
 
 test('outputState: only folders created by the app count as its own', () => {

@@ -45,7 +45,7 @@ function showProjectFile(info) {
   const el = $('project-file-status');
   el.replaceChildren();
   if (!info) {
-    setText(el, 'Noch keine Projektdatei.');
+    setText(el, 'No project file yet.');
     el.className = '';
     return;
   }
@@ -60,7 +60,7 @@ function showProject(p) {
   lastBuild = null;
   $('empty').hidden = Boolean(p);
   $('project').hidden = !p;
-  setText($('header-project'), p ? p.name : 'Kein Projekt geöffnet');
+  setText($('header-project'), p ? p.name : 'No project open');
   if (!p) return;
   setText($('project-name'), p.name);
   setText($('project-dir'), p.dir);
@@ -69,7 +69,7 @@ function showProject(p) {
   $('binary').checked = Boolean(p.cfg.binary);
   $('allowChange').checked = Boolean(p.cfg.allowChange);
   showProjectFile(p.projectInfo);
-  showErrors(p.exists ? [] : ['Dieser Ordner existiert nicht mehr.']);
+  showErrors(p.exists ? [] : ['This folder no longer exists.']);
   $('result').hidden = true;
   $('log-box').hidden = true;
   setText($('log'), '');
@@ -101,19 +101,19 @@ async function refreshSidebar() {
   if (state.recent.length === 0) {
     const li = document.createElement('li');
     li.className = 'none';
-    setText(li, 'Noch keine Projekte.');
+    setText(li, 'No projects yet.');
     list.appendChild(li);
   }
   showPhp(state.php);
   const enc = $('encoder-status');
-  setText(enc, state.encoder.ok ? `Encoder ${state.encoder.version || ''}` : 'Encoder fehlt (npm run setup)');
+  setText(enc, state.encoder.ok ? `Encoder ${state.encoder.version || ''}` : 'Encoder missing (npm run setup)');
   enc.className = 'status ' + (state.encoder.ok ? 'ok' : 'bad');
 }
 
 function showPhp(php) {
   const el = $('php-status');
   setText(el, php.message);
-  el.title = php.path || 'php aus dem Suchpfad';
+  el.title = php.path || 'php from the PATH';
   el.className = 'status ' + (php.ok ? 'ok' : 'bad');
 }
 
@@ -148,7 +148,7 @@ async function build(e) {
   clearTimeout(saveTimer);
   const btn = $('build');
   btn.disabled = true;
-  setText(btn, 'Wird verschlüsselt …');
+  setText(btn, 'Encoding…');
   showErrors([]);
   $('result').hidden = true;
   $('saved').hidden = true;
@@ -156,7 +156,7 @@ async function build(e) {
   $('log-box').hidden = false;
   const r = await window.pyp.build(current.dir, readForm());
   btn.disabled = false;
-  setText(btn, 'Verschlüsseln und ZIP erstellen');
+  setText(btn, 'Encode and create ZIP');
   if (!r.ok) {
     showErrors(r.errors || []);
     $('log-box').open = !r.cancelled && $('log').textContent.trim() !== '';
@@ -164,10 +164,10 @@ async function build(e) {
     return;
   }
   lastBuild = r;
-  setText($('result-text'), `${r.zipName} · ${r.files} Dateien · ${(r.bytes / 1024).toFixed(1)} KB`);
+  setText($('result-text'), `${r.zipName} · ${r.files} files · ${(r.bytes / 1024).toFixed(1)} KB`);
   const note = $('result-note');
   note.hidden = !r.requireExt;
-  setText(note, 'Dieser Build läuft nur auf Servern, auf denen die PYP-Extension (pyp 0.3 oder neuer) installiert ist.');
+  setText(note, 'This build only runs on servers with the PYP extension (pyp 0.3 or newer) installed.');
   $('result').hidden = false;
   $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -219,7 +219,7 @@ $('save-zip').addEventListener('click', async () => {
   const saved = await window.pyp.saveZip(lastBuild.zip);
   if (saved) {
     lastBuild.saved = saved;
-    setText($('saved'), `Gespeichert: ${saved}`);
+    setText($('saved'), `Saved: ${saved}`);
     $('saved').hidden = false;
   }
 });

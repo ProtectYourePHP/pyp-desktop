@@ -121,7 +121,7 @@ function registerIpc() {
   });
 
   ipcMain.handle('project:open', async () => {
-    const r = await dialog.showOpenDialog(win, { title: 'Projektordner öffnen', properties: ['openDirectory'] });
+    const r = await dialog.showOpenDialog(win, { title: 'Open project folder', properties: ['openDirectory'] });
     if (r.canceled || !r.filePaths[0]) return null;
     const state = loadState();
     const dir = r.filePaths[0];
@@ -158,7 +158,7 @@ function registerIpc() {
 
   ipcMain.handle('pick:subdir', async (e, dir, current) => {
     const r = await dialog.showOpenDialog(win, {
-      title: 'Ordner wählen', defaultPath: core.resolveIn(dir, current), properties: ['openDirectory', 'createDirectory'],
+      title: 'Choose folder', defaultPath: core.resolveIn(dir, current), properties: ['openDirectory', 'createDirectory'],
     });
     if (r.canceled || !r.filePaths[0]) return null;
     const rel = path.relative(dir, r.filePaths[0]).split(path.sep).join('/');
@@ -168,11 +168,11 @@ function registerIpc() {
 
   ipcMain.handle('projectfile:import', async (e, dir, file) => {
     const state = loadState();
-    if (!state.recent.includes(dir)) return { error: 'Bitte zuerst einen Projektordner öffnen.' };
+    if (!state.recent.includes(dir)) return { error: 'Open a project folder first.' };
     if (!file) {
       const r = await dialog.showOpenDialog(win, {
-        title: 'pyp.project.json auswählen', defaultPath: dir, properties: ['openFile'],
-        filters: [{ name: 'PYP-Projektdatei', extensions: ['json'] }],
+        title: 'Choose pyp.project.json', defaultPath: dir, properties: ['openFile'],
+        filters: [{ name: 'PYP project file', extensions: ['json'] }],
       });
       if (r.canceled || !r.filePaths[0]) return null;
       file = r.filePaths[0];
@@ -187,7 +187,7 @@ function registerIpc() {
   ipcMain.handle('preview', (e, cfg) => core.commandPreview(cleanCfg(cfg)));
 
   ipcMain.handle('php:pick', async () => {
-    const r = await dialog.showOpenDialog(win, { title: 'PHP-Programmdatei auswählen (php.exe / php)', properties: ['openFile'] });
+    const r = await dialog.showOpenDialog(win, { title: 'Choose the PHP executable (php.exe / php)', properties: ['openFile'] });
     if (r.canceled || !r.filePaths[0]) return null;
     const state = loadState();
     state.php = r.filePaths[0];
@@ -203,9 +203,9 @@ function registerIpc() {
   });
 
   ipcMain.handle('build:start', async (e, dir, cfgIn) => {
-    if (building) return { ok: false, errors: ['Es läuft bereits ein Build.'] };
+    if (building) return { ok: false, errors: ['A build is already running.'] };
     const state = loadState();
-    if (!state.recent.includes(dir)) return { ok: false, errors: ['Bitte zuerst einen Projektordner öffnen.'] };
+    if (!state.recent.includes(dir)) return { ok: false, errors: ['Open a project folder first.'] };
     const cfg = cleanCfg(cfgIn);
     cfg.projectFile = (state.projects[dir] || {}).projectFile || '';
     state.projects[dir] = cfg;
@@ -213,7 +213,7 @@ function registerIpc() {
 
     const errors = core.validate(dir, cfg);
     const enc = encoderInfo();
-    if (!enc.ok) errors.push('Der mitgelieferte Encoder fehlt. Bitte "npm run setup" ausführen.');
+    if (!enc.ok) errors.push('The bundled encoder is missing. Run "npm run setup".');
     const php = await core.checkPhp(state.php);
     if (!php.ok) errors.push(php.message);
     if (errors.length) return { ok: false, errors };
@@ -221,10 +221,10 @@ function registerIpc() {
     const outDir = core.resolveIn(dir, cfg.out);
     if (core.outputState(outDir) === 'foreign') {
       const r = await dialog.showMessageBox(win, {
-        type: 'warning', buttons: ['Abbrechen', 'Inhalt löschen und bauen'], defaultId: 0, cancelId: 0,
-        title: 'Ausgabeordner ist nicht leer',
-        message: 'Der Ausgabeordner enthält Dateien, die nicht von PYP Desktop stammen.',
-        detail: `${outDir}\n\nBeim Bauen wird der gesamte Inhalt dieses Ordners gelöscht.`,
+        type: 'warning', buttons: ['Cancel', 'Delete contents and build'], defaultId: 0, cancelId: 0,
+        title: 'Output folder is not empty',
+        message: 'The output folder contains files that were not created by PYP Desktop.',
+        detail: `${outDir}\n\nBuilding deletes everything in this folder.`,
       });
       if (r.response !== 1) return { ok: false, cancelled: true, errors: [] };
     }
@@ -236,7 +236,7 @@ function registerIpc() {
       log(`PHP ${php.version}, Encoder ${enc.version || '?'}\n${core.commandPreview(cfg)}\n\n`);
       const res = await core.build({ phpBin: state.php, pypBin: enc.bin, projectDir: dir, cfg, zipFile, onLog: log });
       if (!res.ok) {
-        return { ok: false, errors: [`Der Encoder hat mit Fehlercode ${res.code} abgebrochen. Details stehen im Protokoll.`] };
+        return { ok: false, errors: [`The encoder stopped with exit code ${res.code}. See the log for details.`] };
       }
       log(`\nZIP erstellt: ${res.files} Dateien, ${(res.bytes / 1024).toFixed(1)} KB\n`);
       revealable.add(res.zip).add(outDir);
@@ -254,8 +254,8 @@ function registerIpc() {
   ipcMain.handle('zip:save', async (e, file) => {
     if (!ownZip(file)) return null;
     const r = await dialog.showSaveDialog(win, {
-      title: 'ZIP speichern', defaultPath: path.join(app.getPath('downloads'), path.basename(file)),
-      filters: [{ name: 'ZIP-Archiv', extensions: ['zip'] }],
+      title: 'Save ZIP', defaultPath: path.join(app.getPath('downloads'), path.basename(file)),
+      filters: [{ name: 'ZIP archive', extensions: ['zip'] }],
     });
     if (r.canceled || !r.filePath) return null;
     fs.copyFileSync(file, r.filePath);

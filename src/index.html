@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
@@ -14,33 +14,33 @@
     <span>PYP Desktop</span><span id="app-version" class="AppHeader-version"></span>
   </div>
   <div class="AppHeader-current" aria-live="polite">
-    <span class="AppHeader-label">Aktuelles Projekt</span>
-    <span id="header-project" class="AppHeader-project">Kein Projekt geöffnet</span>
+    <span class="AppHeader-label">Current project</span>
+    <span id="header-project" class="AppHeader-project">No project open</span>
   </div>
   <button id="open-project" type="button" class="btn btn-header">
     <svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6Z"/></svg>
-    Ordner öffnen …
+    Open folder…
   </button>
 </header>
 
 <div class="Layout">
-  <aside class="Sidebar" aria-label="Projekte">
-    <div class="Sidebar-head"><h2 class="Sidebar-title">Zuletzt geöffnet</h2></div>
+  <aside class="Sidebar" aria-label="Projects">
+    <div class="Sidebar-head"><h2 class="Sidebar-title">Recent projects</h2></div>
     <ul id="recent" class="Sidebar-list"></ul>
     <div class="Sidebar-foot">
-      <div class="Sidebar-title">Umgebung</div>
+      <div class="Sidebar-title">Environment</div>
       <div id="php-status" class="status"></div>
       <div id="encoder-status" class="status"></div>
-      <button id="php-pick" type="button" class="btn-link">PHP auswählen …</button>
+      <button id="php-pick" type="button" class="btn-link">Choose PHP…</button>
     </div>
   </aside>
 
   <main id="main">
     <section id="empty" class="Blankslate">
       <svg class="Blankslate-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>
-      <h1>Projekt schützen</h1>
-      <p>Öffne den Ordner des PHP-Projekts, das du verschlüsseln möchtest. Die Einstellungen werden pro Ordner gespeichert.</p>
-      <button id="open-project-2" type="button" class="btn btn-primary">Ordner öffnen …</button>
+      <h1>Protect a PHP project</h1>
+      <p>Open the folder of the PHP project you want to encode. Settings are saved per folder.</p>
+      <button id="open-project-2" type="button" class="btn btn-primary">Open folder…</button>
     </section>
 
     <form id="project" hidden autocomplete="off">
@@ -49,52 +49,52 @@
           <h1 id="project-name"></h1>
           <div id="project-dir" class="path"></div>
         </div>
-        <button type="button" id="forget" class="btn btn-sm btn-invisible">Aus der Liste entfernen</button>
+        <button type="button" id="forget" class="btn btn-sm btn-invisible">Remove from list</button>
       </div>
 
       <div id="errors" class="flash flash-err" role="alert" hidden></div>
 
       <section class="Box">
-        <div class="Box-header"><h2 class="Box-title">Ordner</h2></div>
+        <div class="Box-header"><h2 class="Box-title">Folders</h2></div>
         <div class="Box-body fields">
           <div>
-            <label for="src">Quellordner</label>
+            <label for="src">Source folder</label>
             <div class="input-group">
               <input id="src" name="src" spellcheck="false" class="mono" aria-describedby="src-hint">
-              <button type="button" class="btn pick" data-for="src">Wählen …</button>
+              <button type="button" class="btn pick" data-for="src">Choose…</button>
             </div>
-            <p class="hint" id="src-hint">Der Ordner mit dem Quellcode, relativ zum Projektordner. <code>.</code> bedeutet der Projektordner selbst.</p>
+            <p class="hint" id="src-hint">The folder with the source code, relative to the project folder. <code>.</code> is the project folder itself.</p>
           </div>
           <div>
-            <label for="out">Ausgabeordner</label>
+            <label for="out">Output folder</label>
             <div class="input-group">
               <input id="out" name="out" spellcheck="false" class="mono" aria-describedby="out-hint">
-              <button type="button" class="btn pick" data-for="out">Wählen …</button>
+              <button type="button" class="btn pick" data-for="out">Choose…</button>
             </div>
-            <p class="hint" id="out-hint">Hier landet der verschlüsselte Stand. Der Ordner wird bei jedem Build neu erstellt.</p>
+            <p class="hint" id="out-hint">Receives the encoded build. The folder is recreated on every build.</p>
           </div>
         </div>
       </section>
 
       <section class="Box">
-        <div class="Box-header"><h2 class="Box-title">Lizenzierung</h2></div>
+        <div class="Box-header"><h2 class="Box-title">Licensing</h2></div>
         <div class="Box-body fields">
           <div>
-            <span class="label" id="project-file-label">Projektdatei <span class="muted">(pyp.project.json)</span></span>
+            <span class="label" id="project-file-label">Project file <span class="muted">(pyp.project.json)</span></span>
             <div id="drop" class="drop" aria-labelledby="project-file-label">
-              <div id="project-file-status">Noch keine Projektdatei.</div>
-              <button type="button" id="import-project-file" class="btn btn-sm">Datei hochladen …</button>
+              <div id="project-file-status">No project file yet.</div>
+              <button type="button" id="import-project-file" class="btn btn-sm">Upload file…</button>
             </div>
-            <p class="hint">Aus dem Admin des Lizenzservers (Projekt → <em>Download pyp.project.json</em>), oder hierher ziehen. Die Datei enthält Geheimnisse: Sie wird in den App-Daten gespeichert, nicht im Projektordner, und landet nie im ZIP.</p>
+            <p class="hint">From the license server admin (project → <em>Download pyp.project.json</em>), or drop it here. The file contains secrets: it is stored in the app data, not in the project folder, and never ends up in the ZIP.</p>
           </div>
           <div class="form-row">
             <div>
-              <label for="server">Lizenzserver-URL</label>
+              <label for="server">License server URL</label>
               <input id="server" name="server" type="url" placeholder="https://license.example.com/api/v1/license" spellcheck="false" class="mono" aria-describedby="server-hint">
-              <p class="hint" id="server-hint">Steht im Admin beim Projekt unter <em>License URL</em>. Leer lassen für einen Build ohne Online-Lizenz.</p>
+              <p class="hint" id="server-hint">Shown in the admin on the project page as <em>License URL</em>. Leave empty for a build without online licensing.</p>
             </div>
             <div>
-              <label for="product">Produktname</label>
+              <label for="product">Product name</label>
               <input id="product" name="product" placeholder="OnlineShop">
             </div>
           </div>
@@ -102,42 +102,42 @@
       </section>
 
       <section class="Box">
-        <div class="Box-header"><h2 class="Box-title">Optionen</h2></div>
+        <div class="Box-header"><h2 class="Box-title">Options</h2></div>
         <div class="Box-body fields">
           <label class="check">
             <input type="checkbox" id="requireExt" name="requireExt" aria-describedby="requireExt-hint">
-            <span><b>Nur mit PYP-Extension lauffähig</b> <code>--require-ext</code>
-              <span class="hint" id="requireExt-hint">Stärkerer Schutz: Der Quelltext wird in der Extension entschlüsselt und erreicht nie PHP-Code. Auf dem Zielserver muss die Extension <code>pyp</code> 0.3 oder neuer installiert sein, sonst startet die Anwendung nicht.</span></span>
+            <span><b>Require the PYP extension</b> <code>--require-ext</code>
+              <span class="hint" id="requireExt-hint">Stronger protection: the source is decrypted inside the extension and never reaches PHP code. The target server needs the extension <code>pyp</code> 0.3 or newer, otherwise the application does not start.</span></span>
           </label>
           <div>
-            <label for="banner">Copyright-Hinweis</label>
+            <label for="banner">Copyright notice</label>
             <textarea id="banner" name="banner" rows="2" placeholder="OnlineShop - Copyright (c) 2026 Example GmbH" spellcheck="false" aria-describedby="banner-hint"></textarea>
-            <p class="hint" id="banner-hint">Steht als Kommentar am Anfang jeder geschützten PHP-Datei (<code>--banner</code>).</p>
+            <p class="hint" id="banner-hint">Added as a comment at the top of every protected PHP file (<code>--banner</code>).</p>
           </div>
         </div>
         <details class="Box-details">
-          <summary>Weitere Optionen</summary>
+          <summary>More options</summary>
           <div class="Box-body fields">
             <label class="check">
               <input type="checkbox" id="binary" name="binary" aria-describedby="binary-hint">
-              <span><b>Binärformat statt Text</b> <code>--binary</code>
-                <span class="hint" id="binary-hint">Dateien sind rund ein Drittel kleiner, enthalten aber Binärdaten statt Base64-Text. Mit <code>--require-ext</code> laufen sie auch mit der Extension 0.2.</span></span>
+              <span><b>Binary format instead of text</b> <code>--binary</code>
+                <span class="hint" id="binary-hint">Files are about a third smaller but contain binary data instead of Base64 text. With <code>--require-ext</code> they also run with extension 0.2.</span></span>
             </label>
             <label class="check">
               <input type="checkbox" id="allowChange" name="allowChange" aria-describedby="allowChange-hint">
-              <span><b>Lizenzwechsel auf der Aktivierungsseite erlauben</b> <code>--allow-change</code>
-                <span class="hint" id="allowChange-hint">Kunden können eine aktive Lizenz auf <code>activate.php</code> ersetzen. Ab Loader 1.6 braucht der Betreiber dafür den Aktivierungs-Token (<code>PYP_ACTIVATION_TOKEN</code>), Besucher können also nichts austauschen.</span></span>
+              <span><b>Allow license change on the activation page</b> <code>--allow-change</code>
+                <span class="hint" id="allowChange-hint">Customers can replace an active license on <code>activate.php</code>. Since loader 1.6 the site operator needs the activation token (<code>PYP_ACTIVATION_TOKEN</code>) for it, so visitors cannot swap anything.</span></span>
             </label>
             <div class="form-row">
               <div>
-                <label for="exclude">Ausschliessen</label>
+                <label for="exclude">Exclude</label>
                 <input id="exclude" name="exclude" placeholder="tests/*, *.md" spellcheck="false" class="mono" aria-describedby="exclude-hint">
-                <p class="hint" id="exclude-hint">Muster relativ zum Quellordner, durch Komma getrennt. Diese Dateien fehlen im Build.</p>
+                <p class="hint" id="exclude-hint">Patterns relative to the source folder, separated by commas. These files are left out of the build.</p>
               </div>
               <div>
-                <label for="dataExt">Datendateien verschlüsseln</label>
+                <label for="dataExt">Encrypt data files</label>
                 <input id="dataExt" name="dataExt" placeholder="xml, tpl, twig" spellcheck="false" class="mono" aria-describedby="dataExt-hint">
-                <p class="hint" id="dataExt-hint">Dateiendungen. Solche Dateien liest die Anwendung mit <code>\Pyp\Loader::read()</code>.</p>
+                <p class="hint" id="dataExt-hint">File extensions. The application reads such files with <code>\Pyp\Loader::read()</code>.</p>
               </div>
             </div>
           </div>
@@ -145,34 +145,34 @@
       </section>
 
       <section class="Box">
-        <div class="Box-header"><h2 class="Box-title" id="preview-title">Befehl</h2><span class="muted small">Entspricht dem Aufruf auf der Kommandozeile</span></div>
+        <div class="Box-header"><h2 class="Box-title" id="preview-title">Command</h2><span class="muted small">Equivalent command line</span></div>
         <pre id="preview" aria-labelledby="preview-title"></pre>
       </section>
 
       <section id="result" class="Box Box--success" hidden>
         <div class="Box-header">
-          <h2 class="Box-title"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> Build fertig</h2>
+          <h2 class="Box-title"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg> Build complete</h2>
         </div>
         <div class="Box-body">
           <p id="result-text" class="mono m-0"></p>
           <p id="result-note" class="hint" hidden></p>
           <div class="actions">
-            <button type="button" id="save-zip" class="btn btn-primary">ZIP speichern …</button>
-            <button type="button" id="reveal-zip" class="btn">ZIP im Ordner anzeigen</button>
-            <button type="button" id="reveal-out" class="btn">Ausgabeordner öffnen</button>
+            <button type="button" id="save-zip" class="btn btn-primary">Save ZIP…</button>
+            <button type="button" id="reveal-zip" class="btn">Show ZIP in folder</button>
+            <button type="button" id="reveal-out" class="btn">Open output folder</button>
           </div>
           <p id="saved" class="hint" role="status" hidden></p>
         </div>
       </section>
 
       <details id="log-box" class="Box" hidden>
-        <summary class="Box-header">Protokoll</summary>
+        <summary class="Box-header">Log</summary>
         <pre id="log"></pre>
       </details>
 
       <div class="ActionBar">
-        <span class="muted small">Einstellungen werden automatisch gespeichert.</span>
-        <button type="submit" id="build" class="btn btn-primary btn-lg">Verschlüsseln und ZIP erstellen</button>
+        <span class="muted small">Settings are saved automatically.</span>
+        <button type="submit" id="build" class="btn btn-primary btn-lg">Encode and create ZIP</button>
       </div>
     </form>
   </main>

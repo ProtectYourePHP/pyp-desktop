@@ -38,12 +38,12 @@ function readProjectFile(file) {
   try {
     p = JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch (e) {
-    throw new Error('Die Datei ist kein gültiges JSON.');
+    throw new Error('The file is not valid JSON.');
   }
   const b64len = (v) => (typeof v === 'string' ? Buffer.from(v, 'base64').length : -1);
   if (!p || typeof p !== 'object' || !/^[A-Za-z0-9_-]{4,64}$/.test(String(p.project || ''))
     || b64len(p.secret) !== 32 || b64len(p.sign_public) !== 32) {
-    throw new Error('Das ist keine gültige pyp.project.json (Projekt-ID, Secret oder Signaturschlüssel fehlen).');
+    throw new Error('This is not a valid pyp.project.json (project id, secret or signing key missing).');
   }
   return { project: p.project, name: typeof p.name === 'string' ? p.name : '' };
 }
@@ -52,22 +52,22 @@ function readProjectFile(file) {
 function validate(projectDir, cfg) {
   const errors = [];
   if (!projectDir || !fs.existsSync(projectDir) || !fs.statSync(projectDir).isDirectory()) {
-    return ['Bitte zuerst einen Projektordner öffnen.'];
+    return ['Open a project folder first.'];
   }
   const src = resolveIn(projectDir, cfg.src);
   const out = resolveIn(projectDir, cfg.out);
   if (!fs.existsSync(src) || !fs.statSync(src).isDirectory()) {
-    errors.push(`Der Quellordner existiert nicht: ${src}`);
+    errors.push(`The source folder does not exist: ${src}`);
   }
   if (!cfg.out || !String(cfg.out).trim()) {
-    errors.push('Bitte einen Ausgabeordner angeben.');
+    errors.push('Enter an output folder.');
   } else if (isInside(out, src)) {
-    errors.push('Der Ausgabeordner darf nicht der Quellordner oder einer seiner übergeordneten Ordner sein.');
+    errors.push('The output folder must not be the source folder or one of its parent folders.');
   } else if (path.parse(out).root === out) {
-    errors.push('Der Ausgabeordner darf kein Laufwerk oder Wurzelverzeichnis sein.');
+    errors.push('The output folder must not be a drive or root directory.');
   }
   if (!cfg.projectFile || !fs.existsSync(cfg.projectFile)) {
-    errors.push('Bitte die pyp.project.json des Projekts hochladen.');
+    errors.push('Upload the pyp.project.json of the project.');
   } else {
     try {
       readProjectFile(cfg.projectFile);
@@ -76,7 +76,7 @@ function validate(projectDir, cfg) {
     }
   }
   if (cfg.server && !/^https?:\/\/[^\s/]+/i.test(cfg.server)) {
-    errors.push('Die Lizenzserver-URL muss mit http:// oder https:// beginnen.');
+    errors.push('The license server URL must start with http:// or https://.');
   }
   return errors;
 }
@@ -126,15 +126,15 @@ function checkPhp(phpBin) {
     execFile(phpBin || 'php', ['-r', code], { timeout: 15000, windowsHide: true }, (err, stdout) => {
       const m = /^(\d+)\.(\d+)\.[^|]*\|([01])\|([01])$/.exec(String(stdout || '').trim());
       if (err || !m) {
-        resolve({ ok: false, message: 'PHP wurde nicht gefunden. Bitte PHP 8.1 oder neuer installieren oder die php-Programmdatei auswählen.' });
+        resolve({ ok: false, message: 'PHP was not found. Install PHP 8.1 or newer, or choose the PHP executable.' });
         return;
       }
       const version = String(stdout).trim().split('|')[0];
       const missing = [m[3] === '1' ? null : 'sodium', m[4] === '1' ? null : 'tokenizer'].filter(Boolean);
       if (Number(m[1]) < 8 || (Number(m[1]) === 8 && Number(m[2]) < 1)) {
-        resolve({ ok: false, version, message: `PHP ${version} ist zu alt. Der Encoder braucht PHP 8.1 oder neuer.` });
+        resolve({ ok: false, version, message: `PHP ${version} is too old. The encoder needs PHP 8.1 or newer.` });
       } else if (missing.length) {
-        resolve({ ok: false, version, message: `PHP ${version} fehlt die Erweiterung ${missing.join(' und ')}.` });
+        resolve({ ok: false, version, message: `PHP ${version} lacks the extension ${missing.join(' and ')}.` });
       } else {
         resolve({ ok: true, version, message: `PHP ${version}` });
       }
@@ -165,7 +165,7 @@ function runPhp(phpBin, args, cwd, onLog) {
     const child = spawn(phpBin || 'php', args, { cwd, windowsHide: true });
     child.stdout.on('data', (d) => onLog(d.toString()));
     child.stderr.on('data', (d) => onLog(d.toString()));
-    child.on('error', (e) => reject(new Error(`PHP konnte nicht gestartet werden: ${e.message}`)));
+    child.on('error', (e) => reject(new Error(`PHP could not be started: ${e.message}`)));
     child.on('close', (code) => resolve(code));
   });
 }

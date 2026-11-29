@@ -34,7 +34,7 @@ php bin/pyp encode --project-file=pyp.project.json \
 The output folder is recreated on every build. If it contains files the app did not create,
 the app asks before deleting anything.
 
-The user interface is in German.
+The user interface is in English.
 
 ## Requirements
 
