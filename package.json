@@ -6,6 +6,13 @@
   "license": "MIT",
   "author": "ProtectYourePHP",
   "homepage": "https://github.com/ProtectYourePHP/pyp-desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ProtectYourePHP/pyp-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ProtectYourePHP/pyp-desktop/issues"
+  },
   "main": "src/main.js",
   "scripts": {
     "setup": "composer install --working-dir=encoder --no-dev --no-interaction --no-progress",
@@ -23,9 +30,24 @@
   "build": {
     "appId": "org.protectyourephp.desktop",
     "productName": "PYP Desktop",
-    "files": ["src/**/*", "package.json"],
-    "extraResources": [{ "from": "encoder", "to": "encoder", "filter": ["vendor/**/*"] }],
-    "win": { "target": "portable" },
-    "portable": { "artifactName": "PYP-Desktop-${version}-portable.exe" }
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "encoder",
+        "to": "encoder",
+        "filter": [
+          "vendor/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "PYP-Desktop-${version}-portable.exe"
+    }
   }
 }

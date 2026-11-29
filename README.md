@@ -1,6 +1,6 @@
 # PYP Desktop
 
-Desktop app for [PYP (ProtectYourePHP)](https://github.com/ProtectYourePHP/ProtectYourePHP):
+Desktop app for [PYP (ProtectYourePHP)](https://github.com/ProtectYourePHP/pyp-encoder):
 open a project folder, fill in the encoder settings once, press one button and get the
 encrypted build as a ZIP file.
 
