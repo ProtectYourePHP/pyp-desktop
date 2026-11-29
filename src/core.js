@@ -19,6 +19,7 @@ const DEFAULTS = {
   dataExt: '',
   banner: '',
   binary: false,
+  allowChange: false,
   projectFile: '',
 };
 
@@ -95,6 +96,7 @@ function buildArgs(projectDir, cfg) {
   if (list(cfg.dataExt)) args.push(`--data-ext=${list(cfg.dataExt)}`);
   if (cfg.requireExt) args.push('--require-ext');
   if (cfg.binary) args.push('--binary');
+  if (cfg.allowChange) args.push('--allow-change');
   if (String(cfg.banner || '').trim()) args.push(`--banner=${String(cfg.banner).trim()}`);
   return args;
 }
@@ -111,6 +113,7 @@ function commandPreview(cfg) {
   if (list(cfg.dataExt)) extra.push(`--data-ext=${q(list(cfg.dataExt))}`);
   if (cfg.requireExt) extra.push('--require-ext');
   if (cfg.binary) extra.push('--binary');
+  if (cfg.allowChange) extra.push('--allow-change');
   if (String(cfg.banner || '').trim()) extra.push(`--banner=${q(String(cfg.banner).trim())}`);
   if (extra.length) lines.push(extra.join(' '));
   return lines.join(' \\\n  ');

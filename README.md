@@ -25,7 +25,9 @@ php bin/pyp encode --project-file=pyp.project.json \
   ends up in the ZIP.
 * **`--require-ext` as an opt-in**: the build then only runs on servers with the native
   [`pyp` extension](https://github.com/ProtectYourePHP/pyp-ext) 0.3 or newer.
-* More options: exclude patterns and encrypted data file extensions.
+* More options: binary format, exclude patterns, encrypted data file extensions and
+  `--allow-change` (license change on the activation page; with loader 1.6 the site operator
+  needs the activation token `PYP_ACTIVATION_TOKEN` for it).
 * **Build** runs the bundled encoder, shows its log and offers the finished ZIP:
   *Save ZIP*, *Show in folder*, *Open output folder*.
 

@@ -1,7 +1,7 @@
 {
   "name": "pyp-desktop",
   "productName": "PYP Desktop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Desktop app for PYP (ProtectYourePHP): pick a project folder, encode it and get the ZIP",
   "license": "MIT",
   "author": "ProtectYourePHP",

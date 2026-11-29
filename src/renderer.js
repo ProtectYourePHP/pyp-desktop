@@ -12,6 +12,7 @@ function readForm() {
   for (const f of FIELDS) cfg[f] = $(f).value;
   cfg.requireExt = $('requireExt').checked;
   cfg.binary = $('binary').checked;
+  cfg.allowChange = $('allowChange').checked;
   return cfg;
 }
 
@@ -59,12 +60,14 @@ function showProject(p) {
   lastBuild = null;
   $('empty').hidden = Boolean(p);
   $('project').hidden = !p;
+  setText($('header-project'), p ? p.name : 'Kein Projekt geöffnet');
   if (!p) return;
   setText($('project-name'), p.name);
   setText($('project-dir'), p.dir);
   for (const f of FIELDS) $(f).value = p.cfg[f] || '';
   $('requireExt').checked = Boolean(p.cfg.requireExt);
   $('binary').checked = Boolean(p.cfg.binary);
+  $('allowChange').checked = Boolean(p.cfg.allowChange);
   showProjectFile(p.projectInfo);
   showErrors(p.exists ? [] : ['Dieser Ordner existiert nicht mehr.']);
   $('result').hidden = true;

@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const core = require('./core');
@@ -274,7 +274,7 @@ function registerIpc() {
 function createWindow() {
   win = new BrowserWindow({
     width: 1120, height: 820, minWidth: 860, minHeight: 600,
-    title: 'PYP Desktop', backgroundColor: '#12151b', autoHideMenuBar: true,
+    title: 'PYP Desktop', backgroundColor: nativeTheme.shouldUseDarkColors ? '#0d1117' : '#ffffff', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: false },
   });
   win.loadFile(path.join(__dirname, 'index.html'));
