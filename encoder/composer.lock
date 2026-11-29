@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d20042c32ec656a83086e7844df7d400",
+    "content-hash": "f08c72bd02fa48a263764df89666eda3",
     "packages": [
         {
             "name": "protectyourephp/protectyourephp",
-            "version": "v1.5.0",
+            "version": "v1.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ProtectYourePHP/ProtectYourePHP.git",
-                "reference": "2e992065e0cd89be33c28319005e5c999ee86a8e"
+                "reference": "59fc1a8c7601d44665bae1e07322c443ed3e2d1a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ProtectYourePHP/ProtectYourePHP/zipball/2e992065e0cd89be33c28319005e5c999ee86a8e",
-                "reference": "2e992065e0cd89be33c28319005e5c999ee86a8e",
+                "url": "https://api.github.com/repos/ProtectYourePHP/ProtectYourePHP/zipball/59fc1a8c7601d44665bae1e07322c443ed3e2d1a",
+                "reference": "59fc1a8c7601d44665bae1e07322c443ed3e2d1a",
                 "shasum": ""
             },
             "require": {
@@ -61,7 +61,7 @@
                 "issues": "https://github.com/ProtectYourePHP/ProtectYourePHP/issues",
                 "source": "https://github.com/ProtectYourePHP/ProtectYourePHP"
             },
-            "time": "2026-11-13T17:43:43+00:00"
+            "time": "2026-11-29T20:06:45+00:00"
         }
     ],
     "packages-dev": [],
