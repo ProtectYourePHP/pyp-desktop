@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b0d7fda7967de1085f3f0cc46c0a99a7",
+    "content-hash": "71b1f141aeebf4860c14e332a103eff5",
     "packages": [
         {
             "name": "protectyourephp/protectyourephp",
-            "version": "v1.6.2",
+            "version": "v1.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ProtectYourePHP/pyp-encoder.git",
-                "reference": "23658ca3bb45bcb43b69b9492caceb56346124a0"
+                "reference": "1b6b401fc1ec477c50a651ef95ae9874b10e28ea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ProtectYourePHP/pyp-encoder/zipball/23658ca3bb45bcb43b69b9492caceb56346124a0",
-                "reference": "23658ca3bb45bcb43b69b9492caceb56346124a0",
+                "url": "https://api.github.com/repos/ProtectYourePHP/pyp-encoder/zipball/1b6b401fc1ec477c50a651ef95ae9874b10e28ea",
+                "reference": "1b6b401fc1ec477c50a651ef95ae9874b10e28ea",
                 "shasum": ""
             },
             "require": {
@@ -61,7 +61,7 @@
                 "issues": "https://github.com/ProtectYourePHP/pyp-encoder/issues",
                 "source": "https://github.com/ProtectYourePHP/pyp-encoder"
             },
-            "time": "2026-11-29T21:56:39+00:00"
+            "time": "2026-11-29T22:22:34+00:00"
         }
     ],
     "packages-dev": [],
